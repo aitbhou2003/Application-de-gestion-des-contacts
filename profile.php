@@ -9,6 +9,10 @@ $loginId = $_SESSION['id'];
 $selectFronContactsById  =  $pdo->prepare("SELECT * FROM `contacts` WHERE user_id = ?");
 $selectFronContactsById->execute([$loginId]);
 $contacts = $selectFronContactsById->fetchAll(PDO::FETCH_ASSOC);
+$loginUsername = $pdo->prepare("SELECT `username` FROM users WHERE id = ?");
+$loginUsername->execute([$loginId]);
+$loginUsername = $loginUsername->fetchColumn();
+// var_dump($loginUsername);
 
 $columns = [];
 $action = '';
