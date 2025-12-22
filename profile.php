@@ -4,7 +4,6 @@ require("database.php");
 session_start();
 
 $loginId = $_SESSION['id'];
-// echo "{$loginId}"
 
 $selectFronContactsById  =  $pdo->prepare("SELECT * FROM `contacts` WHERE user_id = ?");
 $selectFronContactsById->execute([$loginId]);
