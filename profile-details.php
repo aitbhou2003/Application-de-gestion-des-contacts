@@ -16,14 +16,21 @@ include("formulaire.php");
 </head>
 
 <body>
-    <span class="text-center fw-bolder fs-6"><?=$isEmpty?></span>
+    <nav class="navbar bg-primary" data-bs-theme="dark">
+        <div class="container-fluid ">
+            <a class="navbar-brand">welcom <?=$loginUsername?> to your  contacs dashbord</a>
+        </div>
+    </nav>
+
+
+    <span class="text-center fw-bolder fs-6"><?= $isEmpty ?></span>
     <table class="table">
         <thead>
             <tr>
                 <?php foreach ($columns as $col): ?>
                     <th scope="col"><?= $col ?></th>
                 <?php endforeach; ?>
-                <th scope="col"><?=$action?></th>
+                <th scope="col"><?= $action ?></th>
             </tr>
         </thead>
         <tbody>
